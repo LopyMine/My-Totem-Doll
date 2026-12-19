@@ -9,7 +9,7 @@ import java.util.function.*;
 import net.lopymine.mtd.atlas.*;
 import net.lopymine.mtd.atlas.stitch.OnSpriteUploaded;
 import net.lopymine.mtd.client.MyTotemDollClient;
-import net.lopymine.mtd.utils.texture.PlayerSkinUtils;
+import net.lopymine.mtd.utils.texture.*;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.*;
 import net.minecraft.resources.Identifier;
@@ -138,6 +138,15 @@ public class MyTotemDollAtlasSpriteManager {
 	private static void loadFromResource(Identifier id, Consumer<NativeImage> consumer) {
 		Resource resource = Minecraft.getInstance().getResourceManager().getResource(id).orElse(null);
 		if (resource == null) {
+			//? if >=26.4 {
+			/*NativeImage downloadedImage = DownloadedTexturesCache.getCopy(id);
+			if (downloadedImage == null) {
+				MyTotemDollClient.LOGGER.error("Failed to register mod's texture as a sprite in atlas! Failed to find texture even in downloaded textures! Id: \"{}\"", id);
+				return;
+			}
+			consumer.accept(downloadedImage);
+			return;
+			*///?} else {
 			AbstractTexture texture = Minecraft.getInstance().getTextureManager().byPath.get(id);
 
 			if (!(texture instanceof DynamicTexture backedTexture)) {
@@ -154,6 +163,7 @@ public class MyTotemDollAtlasSpriteManager {
 			nativeImage.copyFrom(image);
 			consumer.accept(nativeImage);
 			return;
+			//?}
 		}
 		try {
 			consumer.accept(NativeImage.read(resource.open()));

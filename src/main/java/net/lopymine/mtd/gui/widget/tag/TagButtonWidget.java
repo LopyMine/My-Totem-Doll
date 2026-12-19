@@ -67,8 +67,13 @@ public class TagButtonWidget extends Button {
 		this.tooltipText = text;
 	}
 
+	//? if >=26.4 {
+	/*@Override
+	protected void extractContents(GuiGraphicsExtractor context) {
+	*///?} else {
 	@Override
 	protected void extractContents(GuiGraphicsExtractor context, int mouseX, int mouseY, float deltaTicks) {
+	//?}
 		this.renderPlease(context);
 	}
 
@@ -122,7 +127,7 @@ public class TagButtonWidget extends Button {
 
 	public boolean over(double mouseX, double mouseY) {
 		return this.active
-				&& this.visible
+				&& /*? if >=26.4 {*//*this.isVisible()*//*?} else {*/this.visible/*?}*/
 				&& mouseX >= (double) this.getX()
 				&& mouseY >= (double) this.getY()
 				&& mouseX < (double) (this.getX() + this.getWidth())

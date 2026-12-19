@@ -34,6 +34,7 @@ public class AbstractContainerScreenMixin {
 		}
 	}
 
+	//? if <26.4 {
 	@Inject(at = @At("HEAD"), method = "mouseScrolled", cancellable = true)
 	private void onMouseScrolled(double mouseX, double mouseY, double horizontalAmount, double verticalAmount, CallbackInfoReturnable<Boolean> cir) {
 		TagMenuWidget tagMenuWidget = this.myTotemDoll$getTagMenuWidget();
@@ -52,6 +53,7 @@ public class AbstractContainerScreenMixin {
 		}
 		return anvilScreen.myTotemDoll$getTagMenuWidget();
 	}
+	//?}
 
 	@Unique
 	private @Nullable TagButtonWidget myTotemDoll$getTagButtonWidget() {

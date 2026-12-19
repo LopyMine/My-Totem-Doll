@@ -26,9 +26,13 @@
 	    "MinecraftMixin",
 	    "ScreenEffectRendererMixin",
 	    "accessor.CubeDeformationAccessor",
+	    "accessor.ScreenAccessor",
 	    "bruh.FeatureRenderDispatcherMixin",
 	    "bruh.SubmitNodeCollectionAccessor",
-	    "TextureAtlasMixin",
+	    "TextureAtlasMixin",
+	    //? if >=26.4 {
+	    /*"SkinTextureDownloaderMixin",
+	    *///?}
     ],
     "injectors": {
         "defaultRequire": 1

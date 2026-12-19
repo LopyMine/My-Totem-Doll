@@ -10,7 +10,9 @@ import net.minecraft.resources.Identifier;
 import org.spongepowered.asm.mixin.*;
 import org.spongepowered.asm.mixin.injection.At;
 
-//? if >=26.3 {
+//? if >=26.4 {
+/*import net.minecraft.client.gui.GuiPipeline;
+*///?} elif >=26.3 {
 import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 //?} else {
 /*import com.mojang.blaze3d.pipeline.RenderPipeline;
@@ -22,7 +24,9 @@ public class ItemCombinerScreenMixin {
 	@WrapOperation(
 			at = @At(
 					value = "INVOKE",
-					//? if >=26.3 {
+					//? if >=26.4 {
+					/*target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blit(Lnet/minecraft/client/gui/GuiPipeline;Lnet/minecraft/resources/Identifier;IIFFIIII)V"
+					*///?} elif >=26.3 {
 					target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blit(Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIFFIIII)V"
 					//?} else {
 					/*target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blit(Lcom/mojang/blaze3d/pipeline/RenderPipeline;Lnet/minecraft/resources/Identifier;IIFFIIII)V"
@@ -30,7 +34,7 @@ public class ItemCombinerScreenMixin {
 			),
 			method = "extractBackground"
 	)
-	private void drawBackground(GuiGraphicsExtractor instance, RenderPipeline renderPipeline, Identifier identifier, int x, int y, float u, float v, int width, int height, int textureWidth, int textureHeight, Operation<Void> original) {
+	private void drawBackground(GuiGraphicsExtractor instance, /*? if >=26.4 {*//*GuiPipeline*//*?} else {*/RenderPipeline/*?}*/ renderPipeline, Identifier identifier, int x, int y, float u, float v, int width, int height, int textureWidth, int textureHeight, Operation<Void> original) {
 		Consumer<Integer> draw = (w) -> original.call(instance, renderPipeline, identifier, x, y, u, v, w, height, textureWidth, textureHeight);
 		this.myTotemDoll$drawBackground(width, draw);
 	}

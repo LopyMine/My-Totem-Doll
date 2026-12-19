@@ -27,7 +27,11 @@ public class MyTotemDollAtlasManager {
 
 	@NotNull
 	public static TextureAtlas createNotRegisteredInstance() {
+		//? if >=26.4 {
+		/*return new TextureAtlas(Minecraft.getInstance().getTextureManager(), ATLAS_ID);
+		*///?} else {
 		return new TextureAtlas(ATLAS_ID);
+		//?}
 	}
 
 	public static RenderType getRenderLayer() {
@@ -42,6 +46,9 @@ public class MyTotemDollAtlasManager {
 		if (ATLAS_TEXTURE != null && ATLAS_TEXTURE.isLocked()) {
 			LockableAtlasTexture atlasTexture = new LockableAtlasTexture(texture);
 			ATLAS_TEXTURE.setUnlockHook(() -> set(atlasTexture));
+			//? if >=26.4 {
+			/*register(ATLAS_TEXTURE.getAtlas());
+			*///?}
 			return;
 		}
 
@@ -52,9 +59,25 @@ public class MyTotemDollAtlasManager {
 	@NotNull
 	private static LockableAtlasTexture set(@NotNull LockableAtlasTexture texture) {
 		TextureAtlas atlas = texture.getAtlas();
+		//? if >=26.4 {
+		/*LockableAtlasTexture previous = ATLAS_TEXTURE;
 		ATLAS_TEXTURE = texture;
-		Minecraft.getInstance().getTextureManager().register(atlas.location(), atlas);
+		if (previous != null && previous.getAtlas() != atlas) {
+			previous.getAtlas().close();
+		}
+		*///?} else {
+		ATLAS_TEXTURE = texture;
+		//?}
+		register(atlas);
 		return ATLAS_TEXTURE;
+	}
+
+	private static void register(@NotNull TextureAtlas atlas) {
+		//? if >=26.4 {
+		/*Minecraft.getInstance().getTextureManager().registerProvider(atlas.location(), new ExternalTextureProvider(atlas.getTexture()));
+		*///?} else {
+		Minecraft.getInstance().getTextureManager().register(atlas.location(), atlas);
+		//?}
 	}
 
 	public static void stitchAndUpdate(Set<AtlasSprite> sprites, @Nullable OnAtlasStitched onAtlasStitched) {

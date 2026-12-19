@@ -59,10 +59,17 @@ public class DraggingTagButtonWidget extends TagButtonWidget {
 		return false;
 	}
 
+	//? if >=26.4 {
+	/*@Override
+	protected void extractContents(GuiGraphicsExtractor context) {
+		this.renderPlease(context, context.mouseX(), context.mouseY());
+	}
+	*///?} else {
 	@Override
 	protected void extractContents(GuiGraphicsExtractor context, int mouseX, int mouseY, float deltaTicks) {
 		this.renderPlease(context, mouseX, mouseY);
 	}
+	//?}
 
 	private void renderPlease(GuiGraphicsExtractor context, int mouseX, int mouseY) {
 		int x = this.isDragging() ? mouseX - (this.getWidth() / 2) : this.getX();
@@ -90,7 +97,7 @@ public class DraggingTagButtonWidget extends TagButtonWidget {
 	}
 
 	private boolean isDraggingButton(int button) {
-		return button == 1;
+		return button == /*? if >=26.3 {*/3/*?} else {*//*1*//*?}*/;
 	}
 
 	private boolean isResetPosButton(int button) {

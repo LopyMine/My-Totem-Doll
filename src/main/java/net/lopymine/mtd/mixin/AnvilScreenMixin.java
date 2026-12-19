@@ -10,8 +10,10 @@ import net.lopymine.mtd.extension.ItemStackExtension;
 import net.lopymine.mtd.gui.widget.info.*;
 import net.lopymine.mtd.gui.widget.tag.*;
 import net.lopymine.mtd.gui.widget.tag.TagMenuWidget.Renamer;
+import net.lopymine.mtd.mixin.accessor.ScreenAccessor;
 import net.lopymine.mtd.tag.Tag;
 import net.lopymine.mtd.utils.DrawUtils;
+import net.lopymine.mtd.utils.WidgetUtils;
 import net.lopymine.mtd.utils.mixin.MTDAnvilScreen;
 import net.minecraft.client.gui.*;
 import net.minecraft.client.gui.components.EditBox;
@@ -77,20 +79,20 @@ public abstract class AnvilScreenMixin extends ItemCombinerScreen<AnvilMenu> imp
 				AnvilScreenMixin.this.name.setValue(name);
 			}
 		});
-		this.myTotemDoll$tagMenuWidget.visible = this.myTotemDoll$currentVisibleState;
-		if (this.myTotemDoll$tagMenuWidget.visible) {
+		WidgetUtils.setVisible(this.myTotemDoll$tagMenuWidget, this.myTotemDoll$currentVisibleState);
+		if (WidgetUtils.isVisible(this.myTotemDoll$tagMenuWidget)) {
 			this.myTotemDoll$tagMenuWidget.updateButtons(stackTwo.isEmpty() ? stackOne : stackTwo);
 		}
 
 		//
 
 		this.myTotemDoll$infoWidget         = new SmallInfoWidget(0, 0);
-		this.myTotemDoll$infoWidget.visible = this.myTotemDoll$tagMenuWidget.visible;
+		this.myTotemDoll$infoWidget.visible = WidgetUtils.isVisible(this.myTotemDoll$tagMenuWidget);
 
 		//
 
 		this.myTotemDoll$tipsWidget         = new TipsWidget(0, 0);
-		this.myTotemDoll$tipsWidget.visible = this.myTotemDoll$tagMenuWidget.visible;
+		this.myTotemDoll$tipsWidget.visible = WidgetUtils.isVisible(this.myTotemDoll$tagMenuWidget);
 
 		//
 
@@ -107,12 +109,12 @@ public abstract class AnvilScreenMixin extends ItemCombinerScreen<AnvilMenu> imp
 					this.myTotemDoll$currentVisibleState = b.isPressed();
 					this.resize(this.width, this.height);
 				});
-		this.myTotemDoll$tagButtonWidget.visible = bl;
-		this.myTotemDoll$tagButtonWidget.setPressed(this.myTotemDoll$tagMenuWidget.visible);
+		WidgetUtils.setVisible(this.myTotemDoll$tagButtonWidget, bl);
+		this.myTotemDoll$tagButtonWidget.setPressed(WidgetUtils.isVisible(this.myTotemDoll$tagMenuWidget));
 
 		//
 
-		if (this.myTotemDoll$tagMenuWidget.visible) {
+		if (WidgetUtils.isVisible(this.myTotemDoll$tagMenuWidget)) {
 			this.imageWidth = 176 + this.myTotemDoll$tagMenuWidget.getWidth() + 5 + this.myTotemDoll$infoWidget.getWidth();
 		} else {
 			this.imageWidth = 176;
@@ -121,13 +123,21 @@ public abstract class AnvilScreenMixin extends ItemCombinerScreen<AnvilMenu> imp
 		//
 
 		this.addRenderableWidget(this.myTotemDoll$tagMenuWidget);
+		//? if >=26.4 {
+		/*((ScreenAccessor) this).myTotemDoll$getRenderables().add(this.myTotemDoll$infoWidget);
+		((ScreenAccessor) this).myTotemDoll$getRenderables().add(this.myTotemDoll$tipsWidget);
+		*///?} else {
 		this.addRenderableOnly(this.myTotemDoll$infoWidget);
 		this.addRenderableOnly(this.myTotemDoll$tipsWidget);
+		//?}
 		this.addRenderableWidget(this.myTotemDoll$tagButtonWidget);
 
 		//
 
 		this.leftPos = (this.width - this.imageWidth) / 2;
+		//? if >=26.4 {
+		/*this.updateScreenPositions();
+		*///?}
 		this.myTotemDoll$updateWidgets();
 	}
 
@@ -183,12 +193,12 @@ public abstract class AnvilScreenMixin extends ItemCombinerScreen<AnvilMenu> imp
 			at = @At("TAIL"),
 			method = "extractBackground"
 	)
-	private void updateWidgetPositions(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta, CallbackInfo ci) {
+	private void updateWidgetPositions(GuiGraphicsExtractor graphics, /*? if <26.4 {*/int mouseX, int mouseY, float delta, /*?}*/CallbackInfo ci) {
 		if (!MyTotemDollConfig.getInstance().isModEnabled()) {
 			return;
 		}
 		this.myTotemDoll$updateWidgets();
-		if (this.myTotemDoll$tagMenuWidget != null && this.myTotemDoll$tagMenuWidget.visible) {
+		if (this.myTotemDoll$tagMenuWidget != null && WidgetUtils.isVisible(this.myTotemDoll$tagMenuWidget)) {
 			int x = this.leftPos + 176 + 1;
 			int y = this.topPos;
 			DrawUtils.drawTexture(graphics, TagMenuWidget.BACKGROUND, x, y, 0, 0, 50, 166, 50, 166);
@@ -215,8 +225,8 @@ public abstract class AnvilScreenMixin extends ItemCombinerScreen<AnvilMenu> imp
 			return;
 		}
 		if (slotId == 0) {
-			this.myTotemDoll$tagButtonWidget.visible = MyTotemDollClient.canProcess(stack);
-			if (!this.myTotemDoll$tagButtonWidget.visible && this.myTotemDoll$tagMenuWidget.visible) {
+			WidgetUtils.setVisible(this.myTotemDoll$tagButtonWidget, MyTotemDollClient.canProcess(stack));
+			if (!WidgetUtils.isVisible(this.myTotemDoll$tagButtonWidget) && WidgetUtils.isVisible(this.myTotemDoll$tagMenuWidget)) {
 				this.myTotemDoll$tagButtonWidget.setPressed(false, true);
 			}
 		}

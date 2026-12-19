@@ -12,7 +12,6 @@ import net.lopymine.mtd.utils.ScreenUtils;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.Mth;
 import org.jetbrains.annotations.Nullable;
 
 @Setter
@@ -43,12 +42,17 @@ public class CustomModelTagButtonWidget extends TagButtonWidget {
 		this.data.getRenderProperties().copyFrom(data.getRenderProperties());
 	}
 
+	//? if >=26.4 {
+	/*@Override
+	public void extractContents(GuiGraphicsExtractor graphics) {
+	*///?} else {
 	@Override
 	public void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+	//?}
 		if (this.getTag() instanceof CustomModelTag customModelTag) {
 			customModelTag.process(this.data);
 		}
-		super.extractContents(graphics, mouseX, mouseY, delta);
+		super.extractContents(graphics/*? if <26.4 {*/, mouseX, mouseY, delta/*?}*/);
 		if (!this.tooltipDataActive) {
 			this.tooltipData = null;
 		}
@@ -83,10 +87,10 @@ public class CustomModelTagButtonWidget extends TagButtonWidget {
 		int amount = ((int) verticalAmount) > 0 ? 1 : -1;
 		MyTotemDollConfig config = MyTotemDollConfig.getInstance();
 		if (ScreenUtils.hasShiftDown()) {
-			config.setBetterTagMenuTooltipSize(Mth.clamp(config.getBetterTagMenuTooltipSize() + (amount * 2), 60, 500));
+			config.setBetterTagMenuTooltipSize(Math.clamp(config.getBetterTagMenuTooltipSize() + (amount * 2), 60, 500));
 			return true;
 		} else if (ScreenUtils.hasControlDown()) {
-			config.setTagMenuTooltipModelScale(Mth.clamp(config.getTagMenuTooltipModelScale() + (amount / 12F), 0.1F, 10F));
+			config.setTagMenuTooltipModelScale(Math.clamp(config.getTagMenuTooltipModelScale() + (amount / 12F), 0.1F, 10F));
 			return true;
 		}
 		return false;

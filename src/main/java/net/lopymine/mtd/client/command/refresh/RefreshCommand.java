@@ -11,11 +11,11 @@ import java.util.concurrent.*;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.lopymine.mtd.api.MojangAPI;
 import net.lopymine.mtd.client.MyTotemDollClient;
+import net.lopymine.mtd.client.command.ClientCommandSuggestions;
 import net.lopymine.mtd.client.command.builder.CommandTextBuilder;
 import net.lopymine.mtd.doll.manager.TotemDollManager;
 import net.lopymine.mtd.utils.CommandUtils;
 import net.minecraft.client.Minecraft;
-import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.network.chat.Component;
 import org.jetbrains.annotations.Nullable;
 import static net.lopymine.mtd.utils.CommandUtils.argument;
@@ -33,8 +33,7 @@ public class RefreshCommand {
 						.executes(RefreshCommand::reloadAll))
 				.then(literal("player")
 						.then(argument("nickname", StringArgumentType.word())
-								.suggests((context, builder) ->
-										SharedSuggestionProvider.suggest(TotemDollManager.getAllLoadedKeys(), builder))
+								.suggests(ClientCommandSuggestions.of(TotemDollManager::getAllLoadedKeys))
 								.executes(RefreshCommand::reloadForPlayer)
 						));
 	}

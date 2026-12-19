@@ -14,10 +14,17 @@ public abstract class AbstractVersionedEntryListWidget<E extends Entry<E>> exten
 		this.setX(x);
 	}
 
+	//? if >=26.4 {
+	/*@Override
+	protected void extractScrollbar(GuiGraphicsExtractor graphics) {
+
+	}
+	*///?} else {
 	@Override
 	protected void extractScrollbar(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
 
 	}
+	//?}
 
 	@Override
 	protected void extractSelection(GuiGraphicsExtractor context, E entry, int color) {
@@ -27,10 +34,17 @@ public abstract class AbstractVersionedEntryListWidget<E extends Entry<E>> exten
 	protected void extractListSeparators(GuiGraphicsExtractor context) {
 	}
 
+	//? if >=26.4 {
+	/*@Override
+	protected void extractListItems(GuiGraphicsExtractor context) {
+		this.startScissor(context);
+		super.extractListItems(context);
+	*///?} else {
 	@Override
 	protected void extractListItems(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
 		this.startScissor(context);
 		super.extractListItems(context, mouseX, mouseY, delta);
+	//?}
 		this.endScissor(context);
 	}
 

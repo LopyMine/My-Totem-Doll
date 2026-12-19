@@ -34,7 +34,7 @@ public class WelcomeTotemDollModelPreviewWidget extends TotemDollModelPreviewWid
 		float scale = 1.0F;
 
 		if (this.getHoverTime() > 0L) {
-			scale += this.easeOutSine(Mth.clamp((float) this.getHoverTime() / this.getMaxHoverTime(), 0.0F, 1.0F)) * 0.25F;
+			scale += this.easeOutSine(Math.clamp((float) this.getHoverTime() / this.getMaxHoverTime(), 0.0F, 1.0F)) * 0.25F;
 		}
 
 		TotemDollRenderer.extractPreview(context, this.getX(), this.getY(), (int) this.getSize(), (int) this.getSize(), this.getSize() * scale, this.getData().refreshAndApplyRenderProperties());

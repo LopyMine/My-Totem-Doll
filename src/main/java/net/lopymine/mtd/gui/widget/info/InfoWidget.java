@@ -39,11 +39,21 @@ public class InfoWidget implements Renderable {
 		this.tooltipData = tooltipData;
 	}
 
+	//? if >=26.4 {
+	/*@Override
+	public void extractRenderState(GuiGraphicsExtractor context) {
+		if (!this.isVisible()) {
+			return;
+		}
+		int mouseX = context.mouseX();
+		int mouseY = context.mouseY();
+	*///?} else {
 	@Override
 	public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
 		if (!this.isVisible()) {
 			return;
 		}
+	//?}
 
 		this.hovered = context.containsPointInScissor(mouseX, mouseY) && mouseX >= this.getX() && mouseY >= this.getY() && mouseX < this.getX() + this.width && mouseY < this.getY() + this.height;
 

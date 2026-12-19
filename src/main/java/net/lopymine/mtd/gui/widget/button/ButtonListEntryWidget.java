@@ -30,10 +30,17 @@ public class ButtonListEntryWidget extends Entry<ButtonListEntryWidget> {
 		return List.of(this.widget);
 	}
 
+	//? if >=26.4 {
+	/*@Override
+	public void extractContent(GuiGraphicsExtractor context, boolean hovered) {
+		this.widget.extractRenderState(context);
+	}
+	*///?} else {
 	@Override
 	public void extractContent(GuiGraphicsExtractor context, int mouseX, int mouseY, boolean hovered, float deltaTicks) {
 		this.widget.extractRenderState(context, mouseX, mouseY, deltaTicks);
 	}
+	//?}
 
 	@Override
 	public void setWidth(int width) {

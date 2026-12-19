@@ -4,7 +4,9 @@ import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.*;
 import net.minecraft.client.gui.screens.inventory.tooltip.*;
+//? if <26.4 {
 import net.minecraft.client.renderer.RenderPipelines;
+//?}
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
@@ -12,7 +14,7 @@ public class DrawUtils {
 
 	public static void drawTexture(GuiGraphicsExtractor context, Identifier sprite, int x, int y, float u, float v, int width, int height, int textureWidth, int textureHeight) {
 		context.blit(
-				RenderPipelines.GUI_TEXTURED,
+				/*? if >=26.4 {*//*GuiPipeline.TEXTURED*//*?} else {*/RenderPipelines.GUI_TEXTURED/*?}*/,
 				sprite,
 				x,
 				y,
@@ -32,7 +34,7 @@ public class DrawUtils {
 				x,
 				y,
 				DefaultTooltipPositioner.INSTANCE,
-				null/*? if >=26.3 {*/, false/*?}*/
+				null/*? if >=26.4 {*//*, 0*//*?} elif >=26.3 {*/, false/*?}*/
 		);
 	}
 

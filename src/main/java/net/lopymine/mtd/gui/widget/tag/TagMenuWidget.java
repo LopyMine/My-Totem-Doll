@@ -224,6 +224,15 @@ public class TagMenuWidget extends AbstractVersionedEntryListWidget<TagRow> {
 			}
 		}
 
+		//? if >=26.4 {
+		/*@Override
+		public void extractContent(GuiGraphicsExtractor context, boolean hovered) {
+			for (TagButtonWidget widget : this.buttons) {
+				widget.setCanBeHovered(hovered);
+				widget.extractRenderState(context);
+			}
+		}
+		*///?} else {
 		@Override
 		public void extractContent(GuiGraphicsExtractor context, int mouseX, int mouseY, boolean hovered, float tickDelta) {
 			for (TagButtonWidget widget : this.buttons) {
@@ -231,6 +240,7 @@ public class TagMenuWidget extends AbstractVersionedEntryListWidget<TagRow> {
 				widget.extractRenderState(context, mouseX, mouseY, tickDelta);
 			}
 		}
+		//?}
 	}
 
 	public static class SeparatorRow extends TagRow {
@@ -244,10 +254,17 @@ public class TagMenuWidget extends AbstractVersionedEntryListWidget<TagRow> {
 			this.text = text;
 		}
 
+		//? if >=26.4 {
+		/*@Override
+		public void extractContent(GuiGraphicsExtractor context, boolean hovered) {
+			this.render(context, this.getY(), this.getX(), this.getHeight(), hovered);
+		}
+		*///?} else {
 		@Override
 		public void extractContent(GuiGraphicsExtractor context, int mouseX, int mouseY, boolean hovered, float tickDelta) {
 			this.render(context, this.getY(), this.getX(), this.getHeight(), hovered);
 		}
+		//?}
 
 		private void render(GuiGraphicsExtractor context, int y, int x, int entryHeight, boolean hovered) {
 			Minecraft client = Minecraft.getInstance();

@@ -133,18 +133,30 @@ public class TotemDollModelSelectionScreen extends Screen {
 	}
 
 
+	//? if >=26.4 {
+	/*@Override
+	public void extractBackground(GuiGraphicsExtractor context) {
+		super.extractBackground(context);
+	*///?} else {
 	@Override
 	public void extractBackground(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
 		super.extractBackground(context, mouseX, mouseY, delta);
+	//?}
 
 		for (Dimension<Integer> dimension : this.dimensions) {
 			BackgroundRenderer.drawTransparencyBackground(context, dimension.x(), dimension.y(), dimension.width(), dimension.height(), true);
 		}
 	}
 
+	//? if >=26.4 {
+	/*@Override
+	public void extractRenderState(GuiGraphicsExtractor context) {
+		super.extractRenderState(context);
+	*///?} else {
 	@Override
 	public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
 		super.extractRenderState(context, mouseX, mouseY, delta);
+	//?}
 		Font textRenderer = Minecraft.getInstance().font;
 
 		// Title
@@ -188,7 +200,7 @@ public class TotemDollModelSelectionScreen extends Screen {
 		context.disableScissor();
 
 		// Model Preview
-		this.totemDollModelPreviewWidget.extractRenderState(context, mouseX, mouseY, delta);
+		this.totemDollModelPreviewWidget.extractRenderState(context/*? if <26.4 {*/, mouseX, mouseY, delta/*?}*/);
 	}
 
 	private void addModelEntries(Set<Entry<String, Set<Identifier>>> entries, @Nullable Identifier standardModelId, boolean animated) {
